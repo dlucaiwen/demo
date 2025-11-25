@@ -1,0 +1,33 @@
+package ${package.EntitySpecParams};
+
+import lombok.Data;
+import com.antiwell.common.unit.annotion.UnitDesc;
+
+import java.io.Serializable;
+
+/**
+ * <p>
+ * $!{table.comment}
+ * </p>
+ *
+ * @author ${author}
+ * @since ${date}
+ */
+@Data
+public class ${entity}Param implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    #set($lowerTableName = ${table.name.toLowerCase()})
+
+    #foreach($field in ${table.fields})
+
+    /**
+     * ${field.comment}
+     */
+        #set($lowerFieldName = ${field.name.toLowerCase()})
+    @UnitDesc(tableName = "$lowerTableName", fieldName = "$lowerFieldName")
+    private ${field.propertyType} ${field.propertyName};
+
+    #end
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dlucaiwen.user.mapper.UserEntityMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.dlucaiwen.user.entity.UserEntity">
+        <id column="id" property="id" />
+        <result column="userAccount" property="useraccount" />
+        <result column="userPassword" property="userpassword" />
+        <result column="userName" property="username" />
+        <result column="userAvatar" property="useravatar" />
+        <result column="userRole" property="userrole" />
+        <result column="score" property="score" />
+        <result column="generatingCount" property="generatingcount" />
+        <result column="createTime" property="createtime" />
+        <result column="updateTime" property="updatetime" />
+        <result column="isDelete" property="isdelete" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+            id, userAccount, userPassword, userName, userAvatar, userRole, score, generatingCount, createTime, updateTime, isDelete
+        </sql>
+
+
+
+</mapper>

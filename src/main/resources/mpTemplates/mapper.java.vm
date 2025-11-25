@@ -1,0 +1,9 @@
+package ${package.Mapper};
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import ${package.Entity}.${entity};
+
+public interface ${table.mapperName} extends BaseMapper<${entity}> {
+
+
+}

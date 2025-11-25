@@ -1,0 +1,40 @@
+package ${package.EntitySpecResult};
+
+import com.antiwell.common.unit.annotion.UnitDesc;
+import lombok.Data;
+
+import java.io.Serializable;
+
+/**
+ * <p>
+ * $!{table.comment}
+ * </p>
+ *
+ * @author ${author}
+ * @since ${date}
+ */
+@Data
+public class ${entity}Result implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    #set($lowerTableName = ${table.name.toLowerCase()})
+#foreach($field in ${table.fields})
+
+#if("$!field.comment" != "")
+    /**
+     * ${field.comment}
+     */
+#end
+    #if(${field.propertyType}=="LocalDateTime" || ${field.propertyType}=="LocalDate")
+    private Date ${field.propertyName};
+    #elseif(${field.propertyType}=="LocalTime")
+    private Time ${field.propertyName};
+    #else
+        #set($lowerFieldName = ${field.name.toLowerCase()})
+    @UnitDesc(tableName = "$lowerTableName", fieldName = "$lowerFieldName")
+    private ${field.propertyType} ${field.propertyName};
+    #end
+#end
+
+}
